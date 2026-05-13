@@ -1,6 +1,6 @@
 #include "inserir.h"
 
-NoTr* InsertNewNode(NoTr* root, int data)
+NoTr* InsertNewNode(NoTr* root, int data, int level)
 {
     if(root == NULL)// verificamos se o ponteiro de nó(o qual pode ser qualquer endereço de memoria já existente) está apontando para algum objeto
     {
@@ -8,14 +8,16 @@ NoTr* InsertNewNode(NoTr* root, int data)
        root->value = data;
        root->left = NULL;
        root->right = NULL;
+       root->nivel=level;
+       return root;
 
 
     }else
-    {
+    { 
         if(root->value>data)
-        root->left = InsertNewNode(root->left, data);//recursão
+        root->left = InsertNewNode(root->left, data, level + 1);//recursão
         else
-        root->right = InsertNewNode(root->right,data);//recursão
+        root->right = InsertNewNode(root->right,data, level + 1);//recursão
         return root;
     }
 }
