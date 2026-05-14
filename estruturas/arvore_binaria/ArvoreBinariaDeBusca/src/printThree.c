@@ -1,20 +1,20 @@
 #include"printThree.h"
 
 
-void printThree(NoTr* root)
+void printThree(NoTr* root, int nivel)
 {
     if(root == NULL)
     return;
     else
     {
        
-        printThree(root->right);
+        printThree(root->right, nivel + 1);
         
          for(int x=0;x<root->nivel;x++)
         printf("   ");
         printf("%d",root->value);
 
-       printThree(root->left);
+       printThree(root->left, nivel + 1);
     }
 }
 
