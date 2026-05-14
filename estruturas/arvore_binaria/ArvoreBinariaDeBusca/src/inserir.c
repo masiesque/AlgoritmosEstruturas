@@ -12,11 +12,11 @@ NoTr* InsertNewNode(NoTr* root, int data)
 
 
     }else
-    { 
-        if(root->value>data)
+    {   
+        if(root->value>data)  
         root->left = InsertNewNode(root->left, data);//recursão
-        else
-        root->right = InsertNewNode(root->right,data);//recursão
+        else  
+            root->right = InsertNewNode(root->right,data);//recursão
         return root;
     }
 }

@@ -7,6 +7,6 @@
 
  typedef struct no{
     struct no* left, *right;
-    int value;
+    int value,id;
  }NoTr;
 #endif

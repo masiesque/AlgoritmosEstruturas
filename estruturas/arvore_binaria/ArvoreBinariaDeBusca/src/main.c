@@ -1,8 +1,9 @@
-//gcc src/main.c src/inserir.c src/printTree.c -o program
+//gcc src/main.c src/inserir.c src/printTree.c src/delete.c -o program
 
 #include"basics.h"
 #include"inserir.h"
 #include"printTree.h"
+#include"delete.h"
 #include<locale.h>
 
 
@@ -12,14 +13,14 @@ int main(void)
     
     NoTr *root= NULL;// vc precisa inicializar ela NULL, para que n tenha risco de existir nenhum lixo de memória e que ela passe pela validação do metodo inserir,de maneira correta
     int options;
-    int dado,ord;
+    int dado,ord,itenDele;
 
   do{
-    printf("_________________________________________");
+    printf("\n_________________________________________\n");
         printf("\nInsercao em arvore binaria :\n");
-        printf("\n0-Sair 1-Inserir 2-Printar\n");
+        printf("\n0-Sair 1-Inserir 2-Printar 3-deletar\n");
         scanf("%d", & options);
-        printf("_________________________________________\n");
+    printf("\n_________________________________________\n");
 
         switch (options)
         {
@@ -57,6 +58,12 @@ int main(void)
                  break;
                 }
                 break;
+                case 3: 
+                 printf("Insira um valor para ser deletado:\n");
+                 scanf("%d",& itenDele);
+                 deleteNode(root,itenDele);
+                 printf("Item deletado !!");
+                 break;
 
         default:
             printf("Selecione algumas das opções válidas acima!!");
