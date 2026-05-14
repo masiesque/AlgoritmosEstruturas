@@ -10,12 +10,12 @@ int main(void)
 {
     setlocale(LC_ALL, "Portuguese");//setando acentuação
     
-    NoTr *root;
+    NoTr *root= NULL;// vc precisa inicializar ela NULL, para que n tenha risco de existir nenhum lixo de memória e que ela passe pela validação do metodo inserir,de maneira correta
     int options;
     int dado;
 
   do{
-        printf("\nInserção em arvóre binária :\n");
+        printf("\nInsercaio em arvore binaria :\n");
         printf("0-Sair 1-Inserir 2-Printar\n");
         scanf("%d", & options);
 

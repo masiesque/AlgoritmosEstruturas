@@ -10,9 +10,9 @@ void printThree(NoTr* root, int nivel)
        
         printThree(root->right, nivel + 1);
         
-         for(int x=0;x<root->nivel;x++)
+         for(int x=0;x<nivel;x++)
         printf("   ");
-        printf("%d",root->value);
+        printf("%d\n",root->value);
 
        printThree(root->left, nivel + 1);
     }
