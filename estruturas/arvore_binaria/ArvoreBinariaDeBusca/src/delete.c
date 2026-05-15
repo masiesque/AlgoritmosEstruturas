@@ -8,19 +8,18 @@ NoTr* deleteNode(NoTr * root,int valor )
 
     if(valor< root->value)
     {
-        deleteNode(root->left, valor);
+        root->left =deleteNode(root->left, valor);
     }else
     if(valor> root->value)
     {
-        deleteNode(root->right, valor);
+       root->right = deleteNode(root->right, valor);
     }else
     {//Quando o node bater com o valor;
 
         if(root->left ==NULL && root->right == NULL)//quando é a folha(nao tem filhos)
         {
-            NoTr * aux = root;
             free(root);
-            return aux;
+            return NULL;
         }
         else if(root->left == NULL)//tem um filho na direita
             {
@@ -46,9 +45,12 @@ NoTr* deleteNode(NoTr * root,int valor )
 
                     // remove duplicado
                     root->right = deleteNode(root->right, temp->value);
-                      return root;
+                     
+        
                 }   
+            
         }
+        return root;
     }
 
   

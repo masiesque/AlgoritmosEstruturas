@@ -61,7 +61,7 @@ int main(void)
                 case 3: 
                  printf("Insira um valor para ser deletado:\n");
                  scanf("%d",& itenDele);
-                 deleteNode(root,itenDele);
+                 root = deleteNode(root,itenDele);
                  printf("Item deletado !!");
                  break;
 
